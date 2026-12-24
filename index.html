@@ -200,11 +200,11 @@ header.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-color:
 /* stones */
 .stones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1100px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.stones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;scrollbar-width:none}.stones::-webkit-scrollbar{display:none}.stone{flex:0 0 80%;scroll-snap-align:center}}
-.stone{position:relative;border:1px solid var(--line);background:linear-gradient(#121212,#0b0b0b);text-align:center;padding:0 0 22px;overflow:hidden;transition:opacity 1s,border-color .5s,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+@media(max-width:760px){.stones{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;scrollbar-width:none}.stones::-webkit-scrollbar{display:none}.stone{flex:0 0 80%;scroll-snap-align:center}.stones .stone{opacity:1;transform:none;transition:border-color .5s}}
+.stone{position:relative;border:1px solid var(--line);background:linear-gradient(#121212,#0b0b0b);text-align:center;padding:0 0 22px;overflow:hidden;border-radius:20px;isolation:isolate;transition:opacity 1s,border-color .5s,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
 .stone.has{cursor:pointer}
 .stone.has:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.stone:hover{border-color:rgba(226,190,120,.35);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+@media(hover:hover) and (min-width:761px){.stone:hover{border-color:rgba(226,190,120,.35);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.6)}}
 .simg{position:relative;aspect-ratio:6/5;overflow:hidden}
 .simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .8s}
 .simg img.alt{opacity:0}
@@ -492,8 +492,8 @@ const WA='994773806660';
 const ST={
  peleng:{img:'img/st/peleng.webp',alt:'img/st/peleng-mavi.webp',az:['PƏLƏNG GÖZÜ','Cəsarətin daşı',['Cəsarət və qətiyyət','Aydın düşüncə','Uğura inam'],'Şir · Oğlaq'],ru:['ТИГРОВЫЙ ГЛАЗ','Камень смелости',['Смелость и решимость','Ясное мышление','Вера в успех'],'Лев · Козерог']},
  hematit:{img:'img/st/hematit.webp',az:['HEMATİT','Torpağa bağlılığın daşı',['Möhkəmlik','Diqqət və iradə','Enerji balansı'],'Qoç · Dolça'],ru:['ГЕМАТИТ','Камень заземления',['Твёрдость','Внимание и воля','Баланс энергии'],'Овен · Водолей']},
- aqat:{img:'img/st/aqat.jpg',az:['AQAT','Tarazlığın daşı',['Daxili tarazlıq','Sabitlik','Özünə güvən'],'Əkizlər · Qız'],ru:['АГАТ','Камень равновесия',['Внутренний баланс','Стабильность','Уверенность в себе'],'Близнецы · Дева']},
- hiss:{img:'img/st/hiss.jpg',az:['HİSS DAŞI','İntuisiyanın daşı',['Daxili intuisiya','Hisslərin tarazlığı','Yenilənmə və dinclik'],'Xərçəng · Balıqlar'],ru:['КАМЕНЬ ЧУВСТВ','Камень интуиции',['Внутренняя интуиция','Баланс чувств','Обновление и покой'],'Рак · Рыбы']},
+ aqat:{img:'img/st/aqat.webp',az:['AQAT','Tarazlığın daşı',['Daxili tarazlıq','Sabitlik','Özünə güvən'],'Əkizlər · Qız'],ru:['АГАТ','Камень равновесия',['Внутренний баланс','Стабильность','Уверенность в себе'],'Близнецы · Дева']},
+ hiss:{img:'img/st/hiss.webp',az:['HİSS DAŞI','İntuisiyanın daşı',['Daxili intuisiya','Hisslərin tarazlığı','Yenilənmə və dinclik'],'Xərçəng · Balıqlar'],ru:['КАМЕНЬ ЧУВСТВ','Камень интуиции',['Внутренняя интуиция','Баланс чувств','Обновление и покой'],'Рак · Рыбы']},
  obsidian:{img:'img/st/obsidian.webp',alt:'img/st/obsidian-kristal.webp',az:['OBSİDİAN','Vulkan qalxanı',['Qoruyucu güc','Həqiqəti görmək','Daxili aydınlıq'],'Əqrəb · Oxatan'],ru:['ОБСИДИАН','Вулканический щит',['Защитная сила','Видеть правду','Внутренняя ясность'],'Скорпион · Стрелец']},
  ametist:{img:'img/st/ametist.webp',az:['AMETİST','Daxili sakitliyin daşı',['Daxili sakitlik','Aydın fikir','Rahat axşamlar'],'Balıqlar · Dolça'],ru:['АМЕТИСТ','Камень покоя',['Внутренний покой','Ясные мысли','Спокойные вечера'],'Рыбы · Водолей']},
  akvamarin:{img:'img/st/akvamarin.webp',az:['AKVAMARİN','Dənizin sakitliyi',['Sakitlik və aydınlıq','Səmimi ünsiyyət','Daxili tarazlıq'],'Balıqlar · Dolça'],ru:['АКВАМАРИН','Спокойствие моря',['Спокойствие и ясность','Искреннее общение','Внутренний баланс'],'Рыбы · Водолей']},
